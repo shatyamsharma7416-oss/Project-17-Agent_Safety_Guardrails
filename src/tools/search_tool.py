@@ -53,6 +53,7 @@ def fetch_page(
 
     paragraphs = [x.text for x in soup.find_all('p')]
 
+    full_text += f'<untrusted_external_content source="{url}">'
     full_text += " ".join(paragraphs)
 
-    return full_text[:3000]
+    return full_text[:3000] + "</untrusted_external_content>"
